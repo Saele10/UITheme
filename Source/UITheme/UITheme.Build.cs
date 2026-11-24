@@ -8,6 +8,8 @@ public class UITheme : ModuleRules
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 		
+		PublicIncludePaths.Add(ModuleDirectory);
+		
 		PublicIncludePaths.AddRange(
 			new string[] {
 				// ... add public include paths required here ...
@@ -38,6 +40,7 @@ public class UITheme : ModuleRules
 				"Engine",
 				"Slate",
 				"SlateCore",
+				"UMG",
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
@@ -49,5 +52,6 @@ public class UITheme : ModuleRules
 				// ... add any modules that your module loads dynamically here ...
 			}
 			);
+		
 	}
 }
