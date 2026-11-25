@@ -1,0 +1,33 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UIStyle/StyledWidget.h"
+#include "StyledButton.generated.h"
+
+struct FUIButtonStyle;
+class UButton;
+/**
+ * 
+ */
+UCLASS()
+class UITHEME_API UStyledButton : public UStyledWidget
+{
+	GENERATED_BODY()
+	
+public:
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UButton> Button;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	TObjectPtr<UNamedSlot> NamedSlot;
+	
+protected:
+	FUIButtonStyle* ButtonStyle;
+	
+	UStyledButton();
+	
+	virtual void NativePreConstruct() override;
+};
