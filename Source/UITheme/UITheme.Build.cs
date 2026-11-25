@@ -40,7 +40,8 @@ public class UITheme : ModuleRules
 				"Engine",
 				"Slate",
 				"SlateCore",
-				"UMG",
+				"UMG", 
+				"AdvancedWidgets", 
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);

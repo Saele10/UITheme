@@ -27,7 +27,5 @@ public:
 protected:
 	FUIButtonStyle* ButtonStyle;
 	
-	UStyledButton();
-	
 	virtual void NativePreConstruct() override;
 };

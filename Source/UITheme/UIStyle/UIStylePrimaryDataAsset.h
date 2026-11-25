@@ -3,7 +3,6 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "DSP/MidiNoteQuantizer.h"
 #include "Engine/DataAsset.h"
 #include "Widgets/Notifications/SProgressBar.h"
 #include "UIStylePrimaryDataAsset.generated.h"
@@ -192,7 +191,7 @@ struct FUIProgressBarStyle
 	float Progress = 0.0f;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FColor FillColorAndOpacity = FColor::Blue;
+	FLinearColor FillColorAndOpacity = FColor::Blue;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TEnumAsByte<EProgressBarFillType::Type> FillType = EProgressBarFillType::LeftToRight;
@@ -310,7 +309,7 @@ struct FUIRichTextStyle
 	TObjectPtr<UDataTable> TextStyleSet;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	TArray<URichTextBlockDecorator*> DecoratorClasses;
+	TArray<TSubclassOf<URichTextBlockDecorator>> DecoratorClasses;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	bool bOverrideDefaultStyle = false;

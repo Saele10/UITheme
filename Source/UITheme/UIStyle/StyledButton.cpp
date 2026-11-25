@@ -9,18 +9,6 @@
 
 
 
-UStyledButton::UStyledButton()
-{
-	/*
-	Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), "UStyledButton");
-	WidgetTree->RootWidget = Button;
-	NamedSlot = WidgetTree->ConstructWidget<UNamedSlot>(UNamedSlot::StaticClass(), "NamedSlot");
-	Button->AddChild(NamedSlot);
-	*/
-}
-
-
-
 void UStyledButton::NativePreConstruct()
 {
 	Super::NativePreConstruct();
@@ -29,7 +17,6 @@ void UStyledButton::NativePreConstruct()
 	
 	if (!ButtonStyle)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("UStyledButton::NativePreConstruct(): ButtonStyle is NULL"));
 		return;
 	}
 	Button->SetBackgroundColor(ButtonStyle->BackgroundColor);

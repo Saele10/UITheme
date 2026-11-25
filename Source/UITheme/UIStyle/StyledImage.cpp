@@ -1,0 +1,21 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "UIStyle/StyledImage.h"
+
+#include "Components/Image.h"
+
+void UStyledImage::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	
+	if (!ImageStyle || !Image || !StyleData)
+	{
+		return;
+	}
+	
+	ImageStyle = &StyleData->Style.ImageStyle;
+	
+	Image->SetColorAndOpacity(ImageStyle->ColorAndOpacity);
+	Image->SetBrush(ImageStyle->ImageBrush);
+}
