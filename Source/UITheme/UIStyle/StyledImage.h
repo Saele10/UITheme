@@ -20,6 +20,9 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UImage> Image;
 	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	TObjectPtr<UTexture2D> ImageOverride;
+	
 protected:
 	FUIImageStyle* ImageStyle;
 	

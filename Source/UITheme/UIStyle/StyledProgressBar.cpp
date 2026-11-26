@@ -8,7 +8,7 @@ void UStyledProgressBar::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!ProgressBarStyle || !ProgressBar || !StyleData)
+	if (!ProgressBar || !StyleData)
 	{
 		return;
 	}

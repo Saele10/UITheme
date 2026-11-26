@@ -13,15 +13,15 @@ void UStyledButton::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	ButtonStyle = &StyleData->Style.ButtonStyle;
-	
-	if (!ButtonStyle)
+	if (!StyleData || !Button)
 	{
 		return;
 	}
+	
+	ButtonStyle = &StyleData->Style.ButtonStyle;
+	
 	Button->SetBackgroundColor(ButtonStyle->BackgroundColor);
 	Button->SetColorAndOpacity(ButtonStyle->ColorAndOpacity);
 	Button->SetStyle(ButtonStyle->ButtonStyle);
-	
 }
 

@@ -20,6 +20,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<URichTextBlock> RichText;
 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FText Content = FText::FromString("Text Block");
 	
 protected:
 	FUIRichTextStyle* RichTextStyle;

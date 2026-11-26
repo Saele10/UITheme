@@ -10,12 +10,12 @@ void UStyledRichText::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!RichTextStyle || !RichText || !StyleData)
+	if (!RichText || !StyleData)
 	{
 		return;
 	}
 	
-	RichTextStyle = &StyleData->Style.RichText;
+	RichTextStyle = &StyleData->Style.RichTextStyle;
 	
 	
 	if(RichTextStyle->bOverrideDefaultStyle)
@@ -28,4 +28,6 @@ void UStyledRichText::NativePreConstruct()
 	RichText->SetMinDesiredWidth(RichTextStyle->MinDesiredWidth);
 	RichText->SetTextStyleSet(RichTextStyle->TextStyleSet);
 	RichText->SetTextTransformPolicy(RichTextStyle->TransformPolicy);
+	
+	RichText->SetText(Content);
 }

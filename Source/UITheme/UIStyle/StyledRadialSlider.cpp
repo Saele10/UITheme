@@ -8,12 +8,12 @@ void UStyledRadialSlider::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!RadialSliderStyle || !RadialSlider || !StyleData)
+	if (!RadialSlider || !StyleData)
 	{
 		return;
 	}
 	
-	RadialSliderStyle = &StyleData->Style.RadialSlider;
+	RadialSliderStyle = &StyleData->Style.RadialSliderStyle;
 	
 	
 	RadialSlider->bUseCustomDefaultValue = (RadialSliderStyle->bCustomDefaultValue);

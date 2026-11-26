@@ -9,12 +9,13 @@ void UStyledBorder::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	BorderStyle = &StyleData->Style.BorderStyle;
-	
-	if (!BorderStyle || !Border)
+	if (!StyleData || !Border)
 	{
 		return;
 	}
+	
+	BorderStyle = &StyleData->Style.BorderStyle;
+	
 	
 	Border->SetBrush(BorderStyle->BorderBrush);
 	Border->SetBrushColor(BorderStyle->BrushColor);

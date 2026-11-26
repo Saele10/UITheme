@@ -19,7 +19,9 @@ class UITHEME_API UStyledText : public UStyledWidget
 public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UTextBlock> Text;
-
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FText Content = FText::FromString("Text Block");
 	
 protected:
 	FUITextStyle* TextStyle;

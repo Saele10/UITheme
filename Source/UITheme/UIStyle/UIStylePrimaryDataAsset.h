@@ -331,32 +331,56 @@ struct FUIRichTextStyle
 };
 
 
-// ---Final Structure--- \\
+// ---Enum pour gérer l'affichage des styles modifiables--- \\
+
  
+UENUM(meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
+enum class EUIComponent : uint32
+{
+	None = 0 UMETA(Hidden),
+	Button = 1 << 0,
+	Text = 1 << 1,
+	Border = 1 << 2,
+	Image = 1 << 3,
+	ProgressBar = 1 << 4,
+	Slider = 1 << 5,
+	CheckBox = 1 << 6,
+	RadialSlider = 1 << 7,
+	RichText = 1 << 8,
+};
+ENUM_CLASS_FLAGS(EUIComponent)
+
+
+// ---Final Structure--- \\
+
 
 USTRUCT(BlueprintType)
 struct FUIGlobalStyle
 {
 	GENERATED_BODY()
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta = (Bitmask, BitmaskEnum="/Script/UITheme.EUIComponent"))
+	int32 ComponentsToModify = 0;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Button == true", EditConditionHides))
 	FUIButtonStyle ButtonStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Text == true", EditConditionHides))
 	FUITextStyle TextStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Image == true", EditConditionHides))
 	FUIImageStyle ImageStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Border == true", EditConditionHides))
 	FUIBorderStyle BorderStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::CheckBox == true", EditConditionHides))
 	FUICheckBoxStyle CheckBoxStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::ProgressBar == true", EditConditionHides))
 	FUIProgressBarStyle ProgressBarStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FUISliderStyle Slider;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FUIRadialSliderStyle RadialSlider;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
-	FUIRichTextStyle RichText;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Slider == true", EditConditionHides))
+	FUISliderStyle SliderStyle;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::RadialSlider == true", EditConditionHides))
+	FUIRadialSliderStyle RadialSliderStyle;
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::RichText == true", EditConditionHides))
+	FUIRichTextStyle RichTextStyle;
 	
 };
 

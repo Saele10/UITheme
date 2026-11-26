@@ -10,7 +10,7 @@ void UStyledText::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!TextStyle || !Text || !StyleData)
+	if (!Text || !StyleData)
 	{
 		return;
 	}
@@ -28,4 +28,6 @@ void UStyledText::NativePreConstruct()
 	Text->SetApplyLineHeightToBottomLine(TextStyle->Advanced.bApplyLineHeightToBottomLine);
 	Text->SetMargin(TextStyle->Advanced.Margin);
 	Text->SetLineHeightPercentage(TextStyle->Advanced.LineHeightPercentage);
+	
+	Text->SetText(Content);
 }

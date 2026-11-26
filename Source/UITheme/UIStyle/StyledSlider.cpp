@@ -10,12 +10,12 @@ void UStyledSlider::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!SliderStyle || !Slider || !StyleData)
+	if (!Slider || !StyleData)
 	{
 		return;
 	}
 	
-	SliderStyle = &StyleData->Style.Slider;
+	SliderStyle = &StyleData->Style.SliderStyle;
 	
 	Slider->SetWidgetStyle(SliderStyle->Style);
 	Slider->SetSliderBarColor(SliderStyle->SliderBarColor);

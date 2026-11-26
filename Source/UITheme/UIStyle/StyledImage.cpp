@@ -9,7 +9,7 @@ void UStyledImage::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (!ImageStyle || !Image || !StyleData)
+	if (!Image || !StyleData)
 	{
 		return;
 	}
@@ -18,4 +18,10 @@ void UStyledImage::NativePreConstruct()
 	
 	Image->SetColorAndOpacity(ImageStyle->ColorAndOpacity);
 	Image->SetBrush(ImageStyle->ImageBrush);
+	
+
+	if (ImageOverride)
+	{
+		Image->SetBrushResourceObject(ImageOverride);
+	}
 }
