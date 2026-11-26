@@ -363,23 +363,23 @@ struct FUIGlobalStyle
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta = (Bitmask, BitmaskEnum="/Script/UITheme.EUIComponent"))
 	int32 ComponentsToModify = 0;
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Button == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::Button", EditConditionHides))
 	FUIButtonStyle ButtonStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Text == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::Text", EditConditionHides))
 	FUITextStyle TextStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Image == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::Image", EditConditionHides))
 	FUIImageStyle ImageStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Border == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::Border", EditConditionHides))
 	FUIBorderStyle BorderStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::CheckBox == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::CheckBox", EditConditionHides))
 	FUICheckBoxStyle CheckBoxStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::ProgressBar == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::ProgressBar", EditConditionHides))
 	FUIProgressBarStyle ProgressBarStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::Slider == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::Slider", EditConditionHides))
 	FUISliderStyle SliderStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::RadialSlider == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::RadialSlider", EditConditionHides))
 	FUIRadialSliderStyle RadialSliderStyle;
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentToModify & EUIComponent::RichText == true", EditConditionHides))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & EUIComponent::RichText", EditConditionHides))
 	FUIRichTextStyle RichTextStyle;
 	
 };
