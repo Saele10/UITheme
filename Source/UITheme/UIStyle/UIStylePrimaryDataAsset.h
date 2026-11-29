@@ -334,21 +334,24 @@ struct FUIRichTextStyle
 // ---Enum pour gérer l'affichage des styles modifiables--- \\
 
  
-UENUM(meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
-enum class EUIComponent : uint32
+UENUM(BlueprintType, meta=(Bitflags, UseEnumValuesAsMaskValuesInEditor = "true"))
+namespace EUIComponent
 {
-	None = 0 UMETA(Hidden),
-	Button = 1 << 0,
-	Text = 1 << 1,
-	Border = 1 << 2,
-	Image = 1 << 3,
-	ProgressBar = 1 << 4,
-	Slider = 1 << 5,
-	CheckBox = 1 << 6,
-	RadialSlider = 1 << 7,
-	RichText = 1 << 8,
-};
-ENUM_CLASS_FLAGS(EUIComponent)
+	enum Type : uint64
+	{
+		None = 0 UMETA(Hidden),
+		Button = 1 << 0 UMETA(DisplayName), // 1
+		Text = 1 << 1, // 2
+		Border = 1 << 2, // 4
+		Image = 1 << 3, // 8
+		ProgressBar = 1 << 4, // 16
+		Slider = 1 << 5, // 32
+		CheckBox = 1 << 6, // 64
+		RadialSlider = 1 << 7, // 128
+		RichText = 1 << 8, // 256
+	};
+}
+ENUM_CLASS_FLAGS(EUIComponent::Type)
 
 
 // ---Final Structure--- \\
@@ -361,7 +364,7 @@ struct UITHEME_API FUIGlobalStyle
 	
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta = (Bitmask, BitmaskEnum="/Script/UITheme.EUIComponent"))
-	int32 ComponentsToModify = 0;
+	int64 ComponentsToModify = 0;
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(EditCondition = "ComponentsToModify & \"/Script/UITheme.EUIComponent::Button\"", EditConditionHides))
 	FUIButtonStyle ButtonStyle;
