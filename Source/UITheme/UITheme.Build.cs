@@ -41,7 +41,9 @@ public class UITheme : ModuleRules
 				"Slate",
 				"SlateCore",
 				"UMG", 
+				"UMGEditor", 
 				"AdvancedWidgets", 
+				"Blutility", 
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
