@@ -13,6 +13,13 @@ void UStyledButton::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
+	UpdateData();
+}
+
+void UStyledButton::UpdateData() 
+{
+	Super::UpdateData();
+	
 	if (!StyleData || !Button)
 	{
 		return;
@@ -24,4 +31,3 @@ void UStyledButton::NativePreConstruct()
 	Button->SetColorAndOpacity(ButtonStyle->ColorAndOpacity);
 	Button->SetStyle(ButtonStyle->ButtonStyle);
 }
-

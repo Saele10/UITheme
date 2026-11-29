@@ -4,9 +4,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Runtime/AdvancedWidgets/Public/Components/RadialSlider.h"
 
-void UStyledRadialSlider::NativePreConstruct()
+void UStyledRadialSlider::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!RadialSlider || !StyleData)
 	{
@@ -42,4 +42,10 @@ void UStyledRadialSlider::NativePreConstruct()
 	RadialSlider->SetLocked(RadialSliderStyle->Advanced.bLocked);
 	RadialSlider->MouseUsesStep = (RadialSliderStyle->Advanced.bMouseUsesStep);
 	RadialSlider->RequiresControllerLock = (RadialSliderStyle->Advanced.bRequiresControllerLock);
+}
+
+void UStyledRadialSlider::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

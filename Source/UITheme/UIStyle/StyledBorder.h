@@ -23,6 +23,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UNamedSlot> NamedSlot;
 	
+	virtual void UpdateData() override;
+
 protected:
 	FUIBorderStyle* BorderStyle;
 	

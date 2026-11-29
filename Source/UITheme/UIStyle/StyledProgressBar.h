@@ -20,6 +20,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UProgressBar> ProgressBar;
 	
+	virtual void UpdateData() override;
+
 protected:
 	FUIProgressBarStyle* ProgressBarStyle;
 	

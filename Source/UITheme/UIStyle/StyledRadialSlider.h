@@ -20,7 +20,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<URadialSlider> RadialSlider;
 
-	
+	virtual void UpdateData() override;
+
 protected:
 	FUIRadialSliderStyle* RadialSliderStyle;
 	

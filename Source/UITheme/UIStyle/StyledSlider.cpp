@@ -6,9 +6,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Components/Slider.h"
 
-void UStyledSlider::NativePreConstruct()
+void UStyledSlider::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!Slider || !StyleData)
 	{
@@ -28,4 +28,10 @@ void UStyledSlider::NativePreConstruct()
 	Slider->SetLocked(SliderStyle->Advanced.bLocked);
 	Slider->MouseUsesStep = (SliderStyle->Advanced.bMouseUsesStep);
 	Slider->RequiresControllerLock = (SliderStyle->Advanced.bRequiresControllerLock);
+}
+
+void UStyledSlider::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+    UpdateData();
 }

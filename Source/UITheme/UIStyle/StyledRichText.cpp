@@ -6,9 +6,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Components/RichTextBlock.h"
 
-void UStyledRichText::NativePreConstruct()
+void UStyledRichText::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!RichText || !StyleData)
 	{
@@ -30,4 +30,10 @@ void UStyledRichText::NativePreConstruct()
 	RichText->SetTextTransformPolicy(RichTextStyle->TransformPolicy);
 	
 	RichText->SetText(Content);
+}
+
+void UStyledRichText::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

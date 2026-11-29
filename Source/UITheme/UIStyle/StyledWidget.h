@@ -18,4 +18,7 @@ class UITHEME_API UStyledWidget : public UUserWidget
 public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TObjectPtr<UUIStylePrimaryDataAsset> StyleData;
+	
+	UFUNCTION(BlueprintCallable)	
+	virtual void UpdateData();
 };

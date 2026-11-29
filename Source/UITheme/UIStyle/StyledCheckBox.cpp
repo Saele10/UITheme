@@ -3,9 +3,9 @@
 
 #include "UIStyle/StyledCheckBox.h"
 
-void UStyledCheckBox::NativePreConstruct()
+void UStyledCheckBox::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!StyleData || !CheckBox)
 	{
@@ -17,4 +17,10 @@ void UStyledCheckBox::NativePreConstruct()
 	CheckBox->SetCheckedState(CheckBoxStyle->CheckedState);
 	CheckBox->HorizontalAlignment = CheckBoxStyle->HorizontalAlignment;
 	CheckBox->SetWidgetStyle(CheckBoxStyle->Style);
+}
+
+void UStyledCheckBox::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

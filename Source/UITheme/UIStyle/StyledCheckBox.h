@@ -24,6 +24,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<UNamedSlot> NamedSlot;
 	
+	virtual void UpdateData() override;
+
 protected:
 	FUICheckBoxStyle* CheckBoxStyle;
 	

@@ -5,9 +5,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Components/Border.h"
 
-void UStyledBorder::NativePreConstruct()
+void UStyledBorder::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!StyleData || !Border)
 	{
@@ -21,4 +21,10 @@ void UStyledBorder::NativePreConstruct()
 	Border->SetBrushColor(BorderStyle->BrushColor);
 	Border->SetDesiredSizeScale(BorderStyle->DesiredScaleSize);
 	Border->SetShowEffectWhenDisabled(BorderStyle->Advanced.bShowEffectWhenDisabled);
+}
+
+void UStyledBorder::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

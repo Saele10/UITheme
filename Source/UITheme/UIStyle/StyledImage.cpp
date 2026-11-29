@@ -5,9 +5,9 @@
 
 #include "Components/Image.h"
 
-void UStyledImage::NativePreConstruct()
+void UStyledImage::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!Image || !StyleData)
 	{
@@ -24,4 +24,10 @@ void UStyledImage::NativePreConstruct()
 	{
 		Image->SetBrushResourceObject(ImageOverride);
 	}
+}
+
+void UStyledImage::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

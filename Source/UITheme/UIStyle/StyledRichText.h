@@ -23,6 +23,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	FText Content = FText::FromString("Text Block");
 	
+	virtual void UpdateData() override;
+
 protected:
 	FUIRichTextStyle* RichTextStyle;
 	

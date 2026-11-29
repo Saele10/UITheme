@@ -3,3 +3,6 @@
 
 #include "StyledWidget.h"
 
+void UStyledWidget::UpdateData()
+{
+}

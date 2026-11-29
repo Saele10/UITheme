@@ -6,9 +6,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Components/TextBlock.h"
 
-void UStyledText::NativePreConstruct()
+void UStyledText::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!Text || !StyleData)
 	{
@@ -30,4 +30,10 @@ void UStyledText::NativePreConstruct()
 	Text->SetLineHeightPercentage(TextStyle->Advanced.LineHeightPercentage);
 	
 	Text->SetText(Content);
+}
+
+void UStyledText::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

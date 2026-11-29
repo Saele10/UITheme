@@ -4,9 +4,9 @@
 #include "UIStylePrimaryDataAsset.h"
 #include "Components/ProgressBar.h"
 
-void UStyledProgressBar::NativePreConstruct()
+void UStyledProgressBar::UpdateData()
 {
-	Super::NativePreConstruct();
+	Super::UpdateData();
 	
 	if (!ProgressBar || !StyleData)
 	{
@@ -22,4 +22,10 @@ void UStyledProgressBar::NativePreConstruct()
 	ProgressBar->SetBarFillType(ProgressBarStyle->FillType);
 	ProgressBar->SetPercent(ProgressBarStyle->Progress);
 	ProgressBar->SetWidgetStyle(ProgressBarStyle->Style);
+}
+
+void UStyledProgressBar::NativePreConstruct()
+{
+	Super::NativePreConstruct();
+	UpdateData();
 }

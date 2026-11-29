@@ -23,6 +23,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TObjectPtr<UTexture2D> ImageOverride;
 	
+	virtual void UpdateData() override;
+
 protected:
 	FUIImageStyle* ImageStyle;
 	

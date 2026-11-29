@@ -20,7 +20,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	TObjectPtr<USlider> Slider;
 
-	
+	virtual void UpdateData() override;
+
 protected:
 	FUISliderStyle* SliderStyle;
 	
