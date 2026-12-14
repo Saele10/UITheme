@@ -17,7 +17,7 @@ class UITHEME_API UStyledProgressBar : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|ProgressBar")
 	TObjectPtr<UProgressBar> ProgressBar;
 	
 	virtual void UpdateData() override;

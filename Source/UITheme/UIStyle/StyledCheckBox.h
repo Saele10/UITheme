@@ -18,10 +18,10 @@ class UITHEME_API UStyledCheckBox : public UStyledWidget
 	
 public:
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|CheckBox")
 	TObjectPtr<UCheckBox> CheckBox;
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|NamedSlot")
 	TObjectPtr<UNamedSlot> NamedSlot;
 	
 	virtual void UpdateData() override;

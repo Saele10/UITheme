@@ -2,6 +2,7 @@
 	"BuildId": "55116800",
 	"Modules": 
 	{
-		"UITheme": "UnrealEditor-UITheme.dll"
+		"UITheme": "UnrealEditor-UITheme.dll",
+		"UIThemeEditor": "UnrealEditor-UIThemeEditor.dll"
 	}
 }

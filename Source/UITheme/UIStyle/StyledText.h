@@ -17,10 +17,10 @@ class UITHEME_API UStyledText : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|Text")
 	TObjectPtr<UTextBlock> Text;
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="UITheme|UIStyle|Text")
 	FText Content = FText::FromString("Text Block");
 	
 	virtual void UpdateData() override;

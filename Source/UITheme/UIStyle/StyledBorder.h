@@ -17,10 +17,10 @@ class UITHEME_API UStyledBorder : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|Border")
 	TObjectPtr<UBorder> Border;
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|NamedSlot")
 	TObjectPtr<UNamedSlot> NamedSlot;
 	
 	virtual void UpdateData() override;

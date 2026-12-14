@@ -17,10 +17,10 @@ class UITHEME_API UStyledImage : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|Image")
 	TObjectPtr<UImage> Image;
 	
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="UITheme|UIStyle|Image")
 	TObjectPtr<UTexture2D> ImageOverride;
 	
 	virtual void UpdateData() override;

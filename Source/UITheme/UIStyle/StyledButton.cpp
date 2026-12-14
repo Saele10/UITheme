@@ -4,7 +4,6 @@
 #include "UIStyle/StyledButton.h"
 
 #include "UIStylePrimaryDataAsset.h"
-#include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
 
 

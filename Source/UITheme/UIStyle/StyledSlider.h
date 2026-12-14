@@ -17,7 +17,7 @@ class UITHEME_API UStyledSlider : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|Slider")
 	TObjectPtr<USlider> Slider;
 
 	virtual void UpdateData() override;

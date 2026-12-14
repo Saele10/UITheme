@@ -16,9 +16,9 @@ class UITHEME_API UStyledWidget : public UUserWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="UITheme|UIStyle|Data")
 	TObjectPtr<UUIStylePrimaryDataAsset> StyleData;
 	
-	UFUNCTION(BlueprintCallable)	
+	UFUNCTION(BlueprintCallable, Category="UITheme|UIStyle|Data")	
 	virtual void UpdateData();
 };

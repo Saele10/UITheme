@@ -3,6 +3,7 @@
 
 #include "UIStyle/StyledImage.h"
 
+#include "Engine/Texture2D.h"
 #include "Components/Image.h"
 
 void UStyledImage::UpdateData()
@@ -22,7 +23,7 @@ void UStyledImage::UpdateData()
 
 	if (ImageOverride)
 	{
-		Image->SetBrushResourceObject(ImageOverride);
+		Image->SetBrushResourceObject(ImageOverride.Get());
 	}
 }
 

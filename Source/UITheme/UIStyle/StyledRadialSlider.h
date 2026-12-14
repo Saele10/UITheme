@@ -17,7 +17,7 @@ class UITHEME_API UStyledRadialSlider : public UStyledWidget
 	GENERATED_BODY()
 	
 public:
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|RadialSlider")
 	TObjectPtr<URadialSlider> RadialSlider;
 
 	virtual void UpdateData() override;

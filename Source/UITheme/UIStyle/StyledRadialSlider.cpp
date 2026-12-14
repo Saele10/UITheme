@@ -16,8 +16,8 @@ void UStyledRadialSlider::UpdateData()
 	RadialSliderStyle = &StyleData->Style.RadialSliderStyle;
 	
 	
-	RadialSlider->bUseCustomDefaultValue = (RadialSliderStyle->bCustomDefaultValue);
-	if (RadialSliderStyle->bCustomDefaultValue)
+	RadialSlider->bUseCustomDefaultValue = (RadialSliderStyle->bUseCustomDefaultValue);
+	if (RadialSliderStyle->bUseCustomDefaultValue)
 	{
 		RadialSlider->SetCustomDefaultValue(RadialSliderStyle->CustomDefaultValue);
 	}

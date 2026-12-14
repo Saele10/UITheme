@@ -18,10 +18,10 @@ class UITHEME_API UStyledButton : public UStyledWidget
 	
 public:
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|Button")
 	TObjectPtr<UButton> Button;
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category="UITheme|UIStyle|NamedSlot")
 	TObjectPtr<UNamedSlot> NamedSlot;
 	
 	virtual void UpdateData() override;

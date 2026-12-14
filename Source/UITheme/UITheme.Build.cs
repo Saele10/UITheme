@@ -28,7 +28,12 @@ public class UITheme : ModuleRules
 			new string[]
 			{
 				"Core",
-				// ... add other public dependencies that you statically link with here ...
+				"CoreUObject",
+				"Engine",
+				"UMG",
+				"Slate",
+				"SlateCore",
+				"AdvancedWidgets", 
 			}
 			);
 			
@@ -41,9 +46,7 @@ public class UITheme : ModuleRules
 				"Slate",
 				"SlateCore",
 				"UMG", 
-				"UMGEditor", 
-				"AdvancedWidgets", 
-				"Blutility", 
+
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
